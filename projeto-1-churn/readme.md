@@ -1,25 +1,28 @@
-# Sistema de Predição de CHURN
+# Predição de Churn: Retenção de Clientes com Machine Learning
 
 ## Sobre o Projeto
-Este é um projeto de **Business Analytics** focado na retenção de clientes. Desenvolvi uma aplicação web interativa que utiliza Machine Learning para prever a probabilidade de **Churn** (cancelamento de contrato) com base em padrões comportamentais e financeiros.
 
-O objetivo é fornecer aos gestores uma ferramenta simples para simular cenários e identificar perfis de risco antes que o cliente deixe a empresa.
+Este projeto utiliza Machine Learning supervisionado para prever a probabilidade de cancelamento (Churn) de clientes. A partir de dados sintéticos de comportamento contratual, o modelo identifica perfis com alto risco de evasão e explica quais fatores mais contribuem para essa decisão.
 
 ## Funcionalidades
-* **Geração de Dados Sintéticos:** O sistema não depende de arquivos externos; ele simula uma base de dados realista de telecomunicações para treinamento em tempo real (pelo usuário).
-* **Modelo Preditivo:** Utiliza o algoritmo **Random Forest Classifier** para classificar o risco.
-* **Simulador Interativo:** Interface amigável onde o usuário pode alterar variáveis (mensalidade, chamados ao suporte, tempo de casa) e ver a probabilidade de cancelamento mudar instantaneamente.
-* **Diagnóstico Automático:** O sistema sugere ações de retenção (ex: descontos ou upgrade) baseadas no nível de risco calculado.
+
+- **Simulador de Perfil do Cliente:** Ajuste interativo de tempo de casa (meses), valor da mensalidade e número de reclamações para estimar o risco de churn em tempo real.
+- **Métricas de Avaliação:** Exibição de Acurácia, Precisão, Recall, F1-Score e Matriz de Confusão para validar a performance do classificador.
+- **Importância das Variáveis (Feature Importance):** Gráfico de barras global indicando quais atributos mais influenciam o modelo Random Forest.
+- **Explicabilidade Local com SHAP:** Gráfico individual que mostra o peso de cada variável na decisão específica para o cliente simulado (valores positivos aumentam o risco; negativos reduzem).
+- **Explicação Didática Integrada:** Seção expansível explicando a lógica de negócio dos dados e o funcionamento do algoritmo.
 
 ## Lógica e Aplicabilidade (Transfer Learning)
-Embora este dashboard esteja configurado para um cenário de **Telecomunicações**, a arquitetura matemática desenvolvida é agnóstica e transferível para outros setores que lidam com análise de risco e evasão:
 
-1.  **Setor Corporativo:** Rotatividade de Funcionários (Turnover).
-2.  **Setor Financeiro:** Detecção de Fraudes ou Inadimplência.
-3.  **Setor Público / Educação:** Predição de **Evasão Escolar** (substituindo "Fatura" por "Notas" e "Suporte" por "Faltas").
+O modelo utiliza **Random Forest** (ensemble de árvores de decisão) treinado com uma regra de negócio baseada em reclamações e tempo de contrato. A lógica de classificação binária e explicabilidade via SHAP é diretamente transferível para:
 
-## Tecnologias Utilizadas
-* **Linguagem:** Python
-* **Frontend:** Streamlit
-* **Manipulação de Dados:** Pandas / NumPy
-* **Machine Learning:** Scikit-Learn (Random Forest)
+1. **Telecomunicações e SaaS:** Identificação proativa de clientes insatisfeitos para campanhas de retenção.
+2. **Serviços Financeiros:** Previsão de encerramento de contas e oferta de upgrades personalizados.
+3. **Varejo (CRM):** Segmentação de risco para programas de fidelidade e suporte prioritário.
+
+## Stack Técnico
+
+- **Streamlit:** Interface interativa.
+- **Scikit-learn:** Treinamento do Random Forest e métricas de avaliação.
+- **SHAP:** Explicabilidade do modelo (SHapley Additive exPlanations).
+- **Plotly:** Visualizações interativas (Matriz de Confusão, Importância e SHAP).
