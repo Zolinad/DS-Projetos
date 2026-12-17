@@ -1,28 +1,27 @@
-# Auditoria Financeira e Detecção de Anomalia com IA:
+# Auditoria Financeira e Detecção de Anomalias com IA
 
 ## Sobre o Projeto
-Este projeto é uma ferramenta de **Auditoria Automatizada** desenvolvida para detectar fraudes, erros operacionais e gastos atípicos em bases de dados financeiras.
 
-Utilizando o algoritmo de Machine Learning não-supervisionado **Isolation Forest**, o sistema analisa centenas de transações e isola geometricamente aquelas que desviam do padrão estatístico da organização, permitindo uma gestão baseada em exceção.
+Sistema de auditoria contínua utilizando Machine Learning Não-Supervisionado (**Isolation Forest**) para identificar gastos corporativos desviantes do padrão (outliers) em transações financeiras.
 
 ## Funcionalidades
-* **Detecção Automática:** O usuário não precisa definir regras (ex: "gasto > 5000"). O modelo aprende sozinho o que é normal e alerta o que foge do padrão.
-* **Ajuste de Sensibilidade:** Controle deslizante para definir o rigor da auditoria (Contamination Rate).
-* **Painel de Investigação:** Lista detalhada das transações suspeitas com ID, Departamento e Valor.
-* **Visualização Temporal:** Gráfico interativo que destaca os outliers em vermelho ao longo do tempo.
+
+- **Painel de Sensibilidade:** Controle deslizante na barra lateral para ajustar a proporção esperada de anomalias (contaminação do modelo).
+- **KPIs de Auditoria:** Total de transações analisadas, quantidade de anomalias detectadas e valor total em risco.
+- **Dispersão Temporal:** Gráfico de série temporal destacando visualmente transações suspeitas em vermelho contra o comportamento normal em cinza.
+- **Relatório de Suspeitas:** Tabela ordenada por valor das transações marcadas como anomalias.
+- **Ranking por Departamento:** Gráfico de barras horizontais indicando quais áreas concentram mais alertas.
 
 ## Lógica e Aplicabilidade (Transfer Learning)
-A técnica de Detecção de Anomalias (Anomaly Detection) aqui aplicada é fundamental para transparência e eficiência em diversos setores:
 
-1.  **Compliance Corporativo:** Auditoria de despesas de viagem e cartões corporativos.
-2.  **Indústria:** Detecção de falhas em sensores de máquinas (Manutenção Preditiva).
-3.  **Gestão Pública (Educação/Saúde):**
-    * Identificação de escolas com consumo de energia/água desproporcional ao número de alunos.
-    * Auditoria de custos de merenda escolar (Preço/kg acima da média de mercado).
-    * Detecção de inconsistências na folha de pagamento.
+O algoritmo aprende o padrão geométrico dos gastos normais e isola pontos que exigem menos árvores para serem separados. A abordagem não requer rótulos prévios de fraude, sendo aplicável em:
 
-## Tecnologias Utilizadas
-* **Linguagem:** Python
-* **Frontend:** Streamlit
-* **Machine Learning:** Scikit-Learn (Ensemble Isolation Forest)
-* **Visualização:** Plotly Express
+1. **Controladoria e Compliance:** Monitoramento de despesas de viagem, reembolsos e compras corporativas.
+2. **Prevenção a Fraudes:** Detecção de desvios em cartões corporativos e pagamentos a fornecedores.
+3. **Auditoria Interna:** Priorização de notas e lançamentos atípicos para análise manual.
+
+## Stack Técnico
+
+- **Streamlit:** Interface de auditoria.
+- **Scikit-learn (`IsolationForest`):** Detecção de anomalias.
+- **Plotly:** Gráficos de dispersão e barras.
