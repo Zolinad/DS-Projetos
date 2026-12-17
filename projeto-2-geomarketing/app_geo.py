@@ -3,8 +3,6 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 
-# ❌ st.set_page_config REMOVIDO (fica apenas no app.py)
-
 
 @st.cache_data
 def gerar_dados_belem_ananindeua_v2():
@@ -94,8 +92,8 @@ def pagina_dashboard_v2():
 
     st.divider()
 
-    # ✅ plotly 5.24.1: scatter_mapbox + mapbox_style + add_scattermapbox
-    fig = px.scatter_mapbox(
+    # ✅ API MapLibre (Plotly 5.24+): scatter_map + map_style + add_scattermap
+    fig = px.scatter_map(
         df_filtrado,
         lat="Latitude",
         lon="Longitude",
@@ -107,11 +105,11 @@ def pagina_dashboard_v2():
         center={"lat": -1.38, "lon": -48.43},
         hover_name="Zona",
         hover_data=["Renda_Media", "Populacao"],
-        mapbox_style="carto-positron",
+        map_style="carto-positron",
         title="Distribuição de Potencial de Consumo (RMB)"
     )
 
-    fig.add_scattermapbox(
+    fig.add_scattermap(
         lat=df_lojas["Latitude"],
         lon=df_lojas["Longitude"],
         mode="markers",
