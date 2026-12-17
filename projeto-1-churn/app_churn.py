@@ -184,9 +184,8 @@ def exibir_readme(caminho):
     try:
         with open(caminho, "r", encoding="utf-8") as f:
             conteudo = f.read()
-        with st.expander("Detalhes Técnicos e Metodologia (README)", expanded=False):
-            st.markdown(conteudo)
+        st.divider()
+        st.subheader("Detalhes Técnicos e Metodologia (README)")
+        st.markdown(conteudo)
     except FileNotFoundError:
         st.error("Documentação não encontrada.")
-
-exibir_readme(PATH_README)
