@@ -11,6 +11,7 @@ Este projeto utiliza Machine Learning supervisionado para prever a probabilidade
 - **Importância das Variáveis (Feature Importance):** Gráfico de barras global indicando quais atributos mais influenciam o modelo Random Forest.
 - **Explicabilidade Local com SHAP:** Gráfico individual que mostra o peso de cada variável na decisão específica para o cliente simulado (valores positivos aumentam o risco; negativos reduzem).
 - **Explicação Didática Integrada:** Seção expansível explicando a lógica de negócio dos dados e o funcionamento do algoritmo.
+- **Base de Dados Interativa:** Inspeção da base sintética de treino com resumo de balanceamento (total de registros, cancelamentos e taxa de churn), filtros por status e número de reclamações, além de botão para download da base completa em CSV.
 
 ## Lógica e Aplicabilidade (Transfer Learning)
 
@@ -26,3 +27,4 @@ O modelo utiliza **Random Forest** (ensemble de árvores de decisão) treinado c
 - **Scikit-learn:** Treinamento do Random Forest e métricas de avaliação.
 - **SHAP:** Explicabilidade do modelo (SHapley Additive exPlanations).
 - **Plotly:** Visualizações interativas (Matriz de Confusão, Importância e SHAP).
+- **Pandas:** Manipulação, filtragem e exportação da base de dados.
