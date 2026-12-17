@@ -82,6 +82,11 @@ with col2:
     fig_reg = px.pie(df_reg, names="Regiao", values="Faturamento", title="Participação por Região")
     st.plotly_chart(fig_reg, use_container_width=True)
 
+st.divider()
+
+PATH_README = "projeto-4-dashboard-kpi/readme.md"
+
+
 def exibir_readme(caminho):
     try:
         with open(caminho, "r", encoding="utf-8") as f:
