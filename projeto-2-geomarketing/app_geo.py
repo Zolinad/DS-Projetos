@@ -3,7 +3,8 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 
-st.set_page_config(layout='wide', page_title="Inteligência de Varejo: Geomarketing Dashboard")
+# ❌ st.set_page_config REMOVIDO (fica apenas no app.py)
+
 
 @st.cache_data
 def gerar_dados_belem_ananindeua_v2():
@@ -44,7 +45,7 @@ def gerar_dados_belem_ananindeua_v2():
     for idx in indices_lojas:
         row = df_pop.loc[idx]
         lojas_data.append({
-            'Loja_ID': f"LJ_{np.random.randint(100,999)}",
+            'Loja_ID': f"LJ_{np.random.randint(100, 999)}",
             'Latitude': row['Latitude'] + np.random.normal(0, 0.002),
             'Longitude': row['Longitude'] + np.random.normal(0, 0.002),
             'Faturamento': np.random.randint(60000, 250000)
@@ -52,6 +53,7 @@ def gerar_dados_belem_ananindeua_v2():
 
     df_lojas = pd.DataFrame(lojas_data)
     return df_pop, df_lojas
+
 
 def pagina_dados_brutos_v2():
     st.title('DADOS GEOESPACIAIS - EXPANSÃO METROPOLITANA')
@@ -61,11 +63,12 @@ def pagina_dados_brutos_v2():
 
     col1, col2 = st.columns(2)
     with col1:
-        st.subheader(" Clusters Demográficos")
+        st.subheader("Clusters Demográficos")
         st.dataframe(df_pop, use_container_width=True)
     with col2:
-        st.subheader(" Unidades Operacionais")
+        st.subheader("Unidades Operacionais")
         st.dataframe(df_lojas, use_container_width=True)
+
 
 def pagina_dashboard_v2():
     st.title('Inteligência de Varejo: Geomarketing na Região Metropolitana de Belém e Ananindeua')
@@ -91,7 +94,7 @@ def pagina_dashboard_v2():
 
     st.divider()
 
-    # Correção: scatter_mapbox -> scatter_map, mapbox_style -> map_style
+    # ✅ Plotly 5.24+: scatter_map + map_style
     fig = px.scatter_map(
         df_filtrado,
         lat="Latitude",
@@ -108,7 +111,7 @@ def pagina_dashboard_v2():
         title="Distribuição de Potencial de Consumo (RMB)"
     )
 
-    # Correção: add_scattermapbox -> add_scattermap
+    # ✅ add_scattermap no lugar de add_scattermapbox
     fig.add_scattermap(
         lat=df_lojas["Latitude"],
         lon=df_lojas["Longitude"],
@@ -118,12 +121,13 @@ def pagina_dashboard_v2():
         name="Lojas Físicas"
     )
 
-    fig.update_layout(margin={"r":0,"t":30,"l":0,"b":0}, height=600)
+    fig.update_layout(margin={"r": 0, "t": 30, "l": 0, "b": 0}, height=600)
     st.plotly_chart(fig, use_container_width=True)
 
     st.info("**Legenda:** Círculos **Quentes (Vermelhos)** indicam alta renda. Pontos **Azuis** são as lojas atuais.")
 
-st.sidebar.title('Navegação')
+
+# Navegação interna do projeto
 pagina = st.sidebar.radio('Ir para:', ['Mapa Analítico', 'Base de Dados'])
 
 if pagina == 'Base de Dados':
@@ -131,18 +135,19 @@ if pagina == 'Base de Dados':
 else:
     pagina_dashboard_v2()
 
-#-----------------------------------------------------------
 st.divider()
 
 PATH_README = "projeto-2-geomarketing/readme.md"
+
 
 def exibir_readme(caminho):
     try:
         with open(caminho, "r", encoding="utf-8") as f:
             conteudo = f.read()
-        with st.expander(" Detalhes Técnicos e Metodologia (README)", expanded=False):
+        with st.expander("Detalhes Técnicos e Metodologia (README)", expanded=False):
             st.markdown(conteudo)
     except FileNotFoundError:
         st.error("Documentação não encontrada.")
+
 
 exibir_readme(PATH_README)
