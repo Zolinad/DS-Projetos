@@ -3,8 +3,6 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 
-# ❌ st.set_page_config REMOVIDO (fica apenas no app.py)
-
 
 @st.cache_data
 def gerar_dados_vendas():
