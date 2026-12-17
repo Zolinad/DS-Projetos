@@ -16,7 +16,7 @@ with col_header:
     st.markdown("Portfólio de projetos com análise de dados, algoritmos de machine learning e business intelligence.")
 
 with col_links:
-    st.link_button("LINKEDIN", "https://www.linkedin.com/in/SEU_LINK_AQUI", use_container_width=True)
+    st.link_button("LINKEDIN", "https://www.linkedin.com/in/danilo-a-fig", use_container_width=True)
     st.link_button("GITHUB", "https://github.com/Zolinad", use_container_width=True)
 
 st.divider()
