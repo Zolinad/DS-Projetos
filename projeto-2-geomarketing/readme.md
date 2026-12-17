@@ -1,29 +1,27 @@
-# Inteligência de Varejo: Geomarketing Dashboard
-
+# Inteligência de Varejo: Geomarketing na Região Metropolitana de Belém e Ananindeua
 
 ## Sobre o Projeto
-Este é um projeto de **Inteligência Geográfica (Geomarketing)** focado na análise de expansão de varejo para a Região Metropolitana de Belém (RMB).
 
-O dashboard cruza dados demográficos (densidade populacional e renda) com a localização atual de unidades operacionais para identificar **"Vazios de Mercado"** — áreas com alto potencial de consumo que ainda não são atendidas pela rede.
-
-O sistema utiliza geração de dados sintéticos baseada em **clusters urbanos reais** (Belém Centro, Augusto Montenegro, Icoaraci, Ananindeua Centro e Cidade Nova), garantindo verossimilhança geográfica.
+Projeto focado em análise geoespacial e densidade de consumo na Grande Belém (RMB). O sistema cruza dados demográficos sintéticos (população e renda média) com a localização de lojas físicas para apoiar decisões de expansão e inteligência de mercado.
 
 ## Funcionalidades
-* **Mapeamento de Demanda:** Visualização de clusters de população e renda média através de mapas de calor (Heatmaps).
-* **Análise de Cobertura:** Plotagem das lojas existentes para identificar canibalização ou áreas descobertas.
-* **Geração de Dados Localizada:** Algoritmo customizado que gera dados demográficos respeitando a geografia real de Belém e Ananindeua (evitando pontos em áreas de rios/floresta).
-* **Filtros Dinâmicos:** Segmentação por zonas da cidade e faixas de renda para refinar a busca por novos pontos.
+
+- **Mapa Analítico Interativo:** Visualização espacial utilizando Plotly Express (`scatter_map` / MapLibre) com escala de cores por renda média e tamanho proporcional à população, sem necessidade de chave de API.
+- **Sobreposição de Lojas Físicas:** Camada adicional no mapa destacando a localização das unidades operacionais existentes (`add_scattermap`).
+- **Filtros Dinâmicos por Zona:** Seleção de bairros/regiões específicas na barra lateral.
+- **KPIs de Mercado:** População total da área filtrada, renda média e contagem de lojas na região.
+- **Base de Dados:** Aba dedicada para inspeção das tabelas demográficas e operacionais brutas.
 
 ## Lógica e Aplicabilidade (Transfer Learning)
-A arquitetura de análise espacial desenvolvida neste projeto é agnóstica e pode ser transferida para **Planejamento Urbano e Setor Público**:
 
-1.  **Varejo:** Site Selection (onde abrir nova loja).
-2.  **Saúde:** Mapeamento de epidemias ou localização de novas UBS baseada na densidade de idosos.
-3.  **Educação (Zoneamento Escolar):** Otimização de rotas de transporte escolar e identificação de demanda reprimida por creches (substituindo "Renda" por "Vulnerabilidade Social" e "Lojas" por "Escolas").
+A análise combina dispersão geográfica com potencial de consumo para identificar áreas subatendidas ou canibalização de lojas. Aplicável em:
 
-## Tecnologias Utilizadas
-* **Linguagem:** Python
-* **Frontend:** Streamlit
-* **Visualização Geoespacial:** Plotly Express (Mapbox)
-* **Manipulação de Dados:** Pandas / NumPy
+1. **Expansão de Franquias:** Escolha de novos pontos comerciais com base em renda e densidade populacional.
+2. **Logística de Última Milha:** Planejamento de centros de distribuição próximos aos clusters de maior demanda.
+3. **Marketing Regional:** Direcionamento de campanhas para zonas com maior poder aquisitivo.
 
+## Stack Técnico
+
+- **Streamlit:** Dashboard e filtros interativos.
+- **Pandas / NumPy:** Geração e manipulação de dados geoespaciais sintéticos.
+- **Plotly Express (MapLibre + Carto Positron):** Renderização de mapas interativos.
