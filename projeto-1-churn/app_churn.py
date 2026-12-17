@@ -2,85 +2,118 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+import plotly.express as px
+import plotly.graph_objects as go
+import shap
 
-# --- 1. GERAR DADOS FICTÍCIOS (Para funcionar sem baixar nada) ---
-# Criados 200 clientes falsos para o treinamento do modelo
-np.random.seed(42)
-n_linhas = 200
+# 1. Gerar dados
+@st.cache_data
+def gerar_dados():
+    np.random.seed(42)
+    n = 500
+    data = {
+        'Meses_de_Contrato': np.random.randint(1, 48, n),
+        'Valor_Mensalidade': np.random.randint(50, 150, n),
+        'Numero_Reclamacoes': np.random.randint(0, 5, n)
+    }
+    df = pd.DataFrame(data)
+    df['Cancelou'] = np.where(
+        (df['Numero_Reclamacoes'] > 2) |
+        ((df['Valor_Mensalidade'] > 100) & (df['Meses_de_Contrato'] < 6)),
+        1, 0
+    )
+    return df
 
-data = {
-    'Meses_de_Contrato': np.random.randint(1, 48, n_linhas),
-    'Valor_Mensalidade': np.random.randint(50, 150, n_linhas),
-    'Numero_Reclamacoes': np.random.randint(0, 5, n_linhas)
-}
-df = pd.DataFrame(data)
-
-# Criada a resposta (para Quem cancelou) baseada em uma regra lógica
-# Regra: Se reclamou mais de 2 vezes OU paga caro e é cliente novo -> Cancela (1)
-df['Cancelou'] = np.where(
-    (df['Numero_Reclamacoes'] > 2) | 
-    ((df['Valor_Mensalidade'] > 100) & (df['Meses_de_Contrato'] < 6)), 
-    1, 0
-)
-
-# --- 2. TREINAR O MODELO ---
+df = gerar_dados()
 X = df[['Meses_de_Contrato', 'Valor_Mensalidade', 'Numero_Reclamacoes']]
 y = df['Cancelou']
 
-modelo = RandomForestClassifier(n_estimators=50, random_state=42)
-modelo.fit(X, y)
+# 2. Dividir e treinar
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+modelo = RandomForestClassifier(n_estimators=100, random_state=42)
+modelo.fit(X_train, y_train)
 
-# --- 3. A TELA DO APLICATIVO ---
+# 3. Avaliar
+y_pred = modelo.predict(X_test)
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred, zero_division=0)
+recall = recall_score(y_test, y_pred, zero_division=0)
+f1 = f1_score(y_test, y_pred, zero_division=0)
+cm = confusion_matrix(y_test, y_pred)
+
+# 4. Importância das features
+importancias = modelo.feature_importances_
+features = X.columns
+
+# 5. SHAP explainer
+explainer = shap.TreeExplainer(modelo)
+
+# 6. Interface
 st.title("Sistema de Predição de Churn")
-st.markdown("Este modelo usa um algoritmo de aprendizagem de máquina para prever a probabilidade de um cliente cancelar o seu contrato (Churn).")
-st.info("Utilize os controles abaixo para simular o perfil do cliente e verificar a retenção.")
+st.markdown("...")
 
-st.divider()
+# Seção "Como funciona"
+with st.expander("🔍 Como o modelo funciona?"):
+    st.markdown("""
+    ... explicação ...
+    """)
 
+# Métricas
+st.subheader("📊 Desempenho do Modelo")
+col1, col2, col3, col4 = st.columns(4)
+col1.metric("Acurácia", f"{accuracy:.2%}")
+col2.metric("Precisão", f"{precision:.2%}")
+col3.metric("Recall", f"{recall:.2%}")
+col4.metric("F1-Score", f"{f1:.2%}")
+
+# Matriz de confusão
+fig_cm = px.imshow(cm, text_auto=True, labels=dict(x="Previsto", y="Real"), x=['Não Cancela', 'Cancela'], y=['Não Cancela', 'Cancela'], title="Matriz de Confusão")
+st.plotly_chart(fig_cm, use_container_width=True)
+
+# Importância das features
+st.subheader("🎯 Quais fatores mais influenciam o churn?")
+fig_imp = px.bar(x=features, y=importancias, labels={'x': 'Feature', 'y': 'Importância'}, title="Importância das Variáveis (Feature Importance)")
+st.plotly_chart(fig_imp, use_container_width=True)
+
+# Simulador
+st.subheader("🧪 Simulador de Perfil do Cliente")
 col1, col2 = st.columns(2)
-
 with col1:
-    st.subheader("Simular Perfil do Cliente")
-    # Sliders
     meses = st.slider("Tempo de Casa (Meses)", 1, 48, 12)
-    valor = st.slider("Valor da Mensalidade ($)", 50, 150, 80)
+    valor = st.slider("Valor da Mensalidade (R$)", 50, 150, 80)
     reclamacoes = st.slider("Número de Reclamações", 0, 5, 0)
-    
     botao = st.button("Calcular Probabilidade", type="primary")
 
 with col2:
     if botao:
-        # Prepara os dados do usuário para o modelo
-        entrada = pd.DataFrame([[meses, valor, reclamacoes]], 
-                             columns=['Meses_de_Contrato', 'Valor_Mensalidade', 'Numero_Reclamacoes'])
-        
-        # O modelo faz a previsão
-        probabilidade = modelo.predict_proba(entrada)[0][1] # Pega a chance de ser 1 (Sim)
-        
-        st.subheader("Resultado da Análise:")
-        st.metric(label="Risco Calculado", value=f"{probabilidade:.0%}")
-        
-        if probabilidade > 0.6:
-            st.error("🚨 RISCO ALTO: Tendência de Cancelamento.")
-            st.write("**Ação Recomendada:** Entrar em contato para oferecer desconto ou upgrade.")
+        entrada = pd.DataFrame([[meses, valor, reclamacoes]], columns=X.columns)
+        prob = modelo.predict_proba(entrada)[0][1]
+        st.metric("Risco de Churn", f"{prob:.1%}")
+        if prob > 0.6:
+            st.error("🔴 Risco Alto")
+        elif prob > 0.3:
+            st.warning("🟡 Risco Moderado")
         else:
-            st.success("RISCO BAIXO: Cliente Fidelizado.")
-            st.write("**Situação:** O cliente apresenta comportamento estável.")
-
-#---------------------------------------
-st.divider() # Uma linha visual para separar o App da documentação
-
-# 2. DOCUMENTAÇÃO (Vem no final)
-PATH_README = "projeto-1-churn/readme.md"
-
-def exibir_readme(caminho):
-    try:
-        with open(caminho, "r", encoding="utf-8") as f:
-            conteudo = f.read()
-        # Usamos um expander "fechado" para não esticar demais a página
-        with st.expander("📖 Detalhes Técnicos e Metodologia (README)", expanded=False):
-            st.markdown(conteudo)
-    except FileNotFoundError:
-        st.error("Documentação não encontrada.")
-
-exibir_readme(PATH_README)
+            st.success("🟢 Risco Baixo")
+        
+        # Explicação local com SHAP
+        st.subheader("🔎 Por que o modelo tomou essa decisão?")
+        shap_values = explainer.shap_values(entrada)
+        # Para classificação binária, shap_values pode ser uma lista [class0, class1] ou array
+        # Vamos lidar com ambos
+        if isinstance(shap_values, list):
+            shap_vals = shap_values[1][0]  # classe 1 (churn)
+        else:
+            shap_vals = shap_values[0]
+        
+        # Criar DataFrame para plot
+        df_shap = pd.DataFrame({
+            'Feature': X.columns,
+            'Contribuição': shap_vals
+        }).sort_values(by='Contribuição', key=abs, ascending=True)
+        
+        fig_shap = px.bar(df_shap, x='Contribuição', y='Feature', orientation='h', title="Contribuição de cada fator para o risco", color='Contribuição', color_continuous_scale='RdBu_r')
+        st.plotly_chart(fig_shap, use_container_width=True)
+        st.caption("Valores positivos (vermelho) aumentam o risco de churn; valores negativos (azul) diminuem.")
