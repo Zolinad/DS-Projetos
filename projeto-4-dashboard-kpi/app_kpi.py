@@ -81,3 +81,16 @@ with col2:
     df_reg = df_filtrado.groupby("Regiao", as_index=False)["Faturamento"].sum()
     fig_reg = px.pie(df_reg, names="Regiao", values="Faturamento", title="Participação por Região")
     st.plotly_chart(fig_reg, use_container_width=True)
+
+def exibir_readme(caminho):
+    try:
+        with open(caminho, "r", encoding="utf-8") as f:
+            conteudo = f.read()
+        st.divider()
+        st.subheader("Detalhes Técnicos e Metodologia (README)")
+        st.markdown(conteudo)
+    except FileNotFoundError:
+        st.error("Documentação não encontrada.")
+
+
+exibir_readme(PATH_README)
