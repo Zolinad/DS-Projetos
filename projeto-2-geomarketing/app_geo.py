@@ -146,3 +146,6 @@ def exibir_readme(caminho):
         st.markdown(conteudo)
     except FileNotFoundError:
         st.error("Documentação não encontrada.")
+
+
+exibir_readme(PATH_README)
