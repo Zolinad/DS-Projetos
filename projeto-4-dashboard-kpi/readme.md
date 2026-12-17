@@ -1,33 +1,27 @@
-# Dashboard Estratégico para Vendas: monitoramento de KPI's
-
+# Dashboard Estratégico de Vendas e KPIs
 
 ## Sobre o Projeto
-Este projeto é um **Dashboard Executivo** desenvolvido para monitoramento de KPIs (Key Performance Indicators) de uma rede varejista nacional.
 
-O objetivo é democratizar o acesso aos dados, permitindo que gestores analisem a performance hierárquica (Região > Categoria) e identifiquem correlações entre **Volume de Vendas** e **Qualidade da Margem**.
-
-O sistema simula uma arquitetura de Business Intelligence (BI) completa, com geração de dados sintéticos, ETL em tempo real e visualização interativa.
+Painel executivo de Business Intelligence focado em monitoramento de vendas, faturamento e desempenho comercial. O sistema consolida dados sintéticos de múltiplas categorias e regiões para fornecer uma visão gerencial rápida e interativa.
 
 ## Funcionalidades
-* **Cálculo de KPIs em Tempo Real:** Faturamento, Lucro Líquido e Score de Qualidade (Margem ponderada).
-* **Filtros Hierárquicos:** Drill-down dinâmico por Região e Categoria de produto.
-* **Matriz de Desempenho:** Gráfico de dispersão (Scatter Plot) que cruza Volume vs. Qualidade, identificando produtos "Vaca Leiteira" (vendem muito, lucram muito) e "Abacaxis" (vendem muito, lucram pouco).
-* **Indicadores de Meta:** Visualização clara de desvios em relação às metas estabelecidas (ex: Linha de corte de qualidade).
+
+- **Filtros Executivos:** Seleção dinâmica de Anos e Regiões na barra lateral.
+- **KPIs Principais:** Cartões de Faturamento Total, Total de Pedidos e Ticket Médio recalculados em tempo real.
+- **Evolução Temporal:** Gráfico de linha do faturamento diário para acompanhamento de tendências e sazonalidade.
+- **Faturamento por Categoria:** Ranking em barras verticais das categorias mais rentáveis.
+- **Participação por Região:** Gráfico de pizza (donut/pie) mostrando a distribuição percentual de receita entre as regiões.
 
 ## Lógica e Aplicabilidade (Transfer Learning)
-A estrutura hierárquica e os indicadores de performance deste dashboard são diretamente aplicáveis ao **Setor Educacional e Políticas Públicas**:
 
-1.  **Monitoramento do IDEB/SAEB:**
-    * Substituir "Vendas" por "Número de Matriculados".
-    * Substituir "Lucro/Score" por "Nota Média na Prova".
-    * Substituir "Categoria" por "Disciplinas (Matemática/Português)".
-2.  **Gestão Hierárquica:** A mesma lógica de drill-down (Região -> Loja) aplica-se a (Distrito -> Escola -> Turma).
-3.  **Avaliação de Políticas:** A Matriz de Desempenho serve para identificar escolas que precisam de intervenção pedagógica prioritária (Alta matrícula, baixo desempenho).
+O dashboard replica a estrutura de acompanhamento gerencial (Sales Performance Management). A lógica de agregação e filtragem é transferível para:
 
-## Tecnologias Utilizadas
-* **Linguagem:** Python
-* **Frontend:** Streamlit
-* **Visualização:** Plotly Express
-* **Manipulação de Dados:** Pandas / NumPy
+1. **Varejo e E-commerce:** Acompanhamento diário de metas e mix de produtos.
+2. **Indústria:** Monitoramento de faturamento por região de atuação e linha de produto.
+3. **Gestão Comercial:** Análise de ticket médio e volume de pedidos para decisões de precificação e estoque.
 
+## Stack Técnico
 
+- **Streamlit:** Layout do dashboard e filtros.
+- **Pandas / NumPy:** Geração e agregação de séries temporais sintéticas.
+- **Plotly Express:** Gráficos de linha, barras e pizza.
