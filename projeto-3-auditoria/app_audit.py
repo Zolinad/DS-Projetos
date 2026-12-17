@@ -4,10 +4,9 @@ import numpy as np
 import plotly.express as px
 from sklearn.ensemble import IsolationForest
 
-# Configuração da Página
-st.set_page_config(layout='wide', page_title="Auditoria Financeira e Detecção de Anomalia com IA")
+# ❌ st.set_page_config REMOVIDO (fica apenas no app.py)
 
-# --- 1. GERAR DADOS FINANCEIROS SINTÉTICOS ---
+
 @st.cache_data
 def gerar_transacoes():
     np.random.seed(42)
@@ -22,7 +21,7 @@ def gerar_transacoes():
             ['Software', 'Viagem', 'Serviços', 'Material de Escritório'], n_transacoes
         ),
         'Valor': np.random.normal(1200, 300, n_transacoes),
-        # Correção: 'H' foi removido no pandas 3.0; usar 'h' minúsculo.
+        # ✅ pandas 2.2+/3.0: usar 'h' minúsculo
         'Data': pd.date_range(start='2024-01-01', periods=n_transacoes, freq='h')
     }
     df = pd.DataFrame(data)
@@ -36,7 +35,7 @@ def gerar_transacoes():
 
     return df
 
-# --- 2. MODELAGEM (ISOLATION FOREST) ---
+
 def detectar_anomalias(df, contaminacao):
     X = df[['Valor']]
     model = IsolationForest(contamination=contaminacao, random_state=42)
@@ -46,8 +45,8 @@ def detectar_anomalias(df, contaminacao):
     )
     return df
 
-# --- 3. INTERFACE STREAMLIT ---
-st.title("Auditoria Financeira e Detecção de Anomalia com IA ")
+
+st.title("Auditoria Financeira e Detecção de Anomalia com IA")
 st.markdown("""
 Sistema de auditoria contínua utilizando **Machine Learning Não-Supervisionado (Isolation Forest)**
 para identificar gastos corporativos desviantes do padrão (Outliers).
@@ -70,7 +69,7 @@ col3.metric("Valor Total em Risco", f"R$ {anomalias['Valor'].sum():,.2f}")
 
 st.divider()
 
-st.subheader(" Visualização de Dispersão de Gastos")
+st.subheader("Visualização de Dispersão de Gastos")
 fig = px.scatter(
     df_auditado,
     x="Data",
@@ -86,7 +85,7 @@ st.plotly_chart(fig, use_container_width=True)
 col_table1, col_table2 = st.columns([2, 1])
 
 with col_table1:
-    st.subheader(" Relatório de Transações Suspeitas")
+    st.subheader("Relatório de Transações Suspeitas")
     st.dataframe(
         anomalias[['ID_Transacao', 'Data', 'Departamento', 'Categoria', 'Valor']]
         .sort_values(by='Valor', ascending=False),
@@ -94,7 +93,7 @@ with col_table1:
     )
 
 with col_table2:
-    st.subheader(" Ofensores por Depto")
+    st.subheader("Ofensores por Depto")
     fig_bar = px.bar(
         anomalias['Departamento'].value_counts(),
         orientation='h',
@@ -103,20 +102,21 @@ with col_table2:
     fig_bar.update_layout(showlegend=False)
     st.plotly_chart(fig_bar, use_container_width=True)
 
-st.info("**Lógica do Algoritmo:** O modelo aprende o padrão de gasto 'comum' (R$ 500 a R$ 2.000). Valores muito acima (ex: R$ 12.000) ou muito discrepantes são isolados geometricamente.")
+st.info("**Lógica do Algoritmo:** O modelo aprende o padrão de gasto 'comum'. Valores muito acima do padrão são isolados geometricamente como anomalias.")
 
-#-----------------------------------------------------------------
 st.divider()
 
 PATH_README = "projeto-3-auditoria/readme.md"
+
 
 def exibir_readme(caminho):
     try:
         with open(caminho, "r", encoding="utf-8") as f:
             conteudo = f.read()
-        with st.expander(" Detalhes Técnicos e Metodologia (README)", expanded=False):
+        with st.expander("Detalhes Técnicos e Metodologia (README)", expanded=False):
             st.markdown(conteudo)
     except FileNotFoundError:
         st.error("Documentação não encontrada.")
+
 
 exibir_readme(PATH_README)
